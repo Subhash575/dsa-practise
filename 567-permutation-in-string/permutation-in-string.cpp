@@ -1,42 +1,46 @@
 class Solution {
-public:
 
-    bool compare(int freq1[], int freq2[]){
-        for(int i = 0; i < 26; i++){
+   bool isMatch(vector<int>freq1, vector<int>freq2){
+        
+        for(int i  = 0; i < 26; i++){
             if(freq1[i] != freq2[i]) return false;
         }
         return true;
+   }
 
-    }
 
-
+public:
     bool checkInclusion(string s1, string s2) {
+        
         int n1 = s1.size();
         int n2 = s2.size();
 
-        int freq[26] = {0};
-
+        vector<int>freq1(26, 0);
         for(int i = 0; i < n1; i++){
-            freq[s1[i]-'a']++;
+            freq1[s1[i]-'a']++;
         }
 
-        int winSz = n1;
-        for(int i = 0; i < n2; i++){
-            // Here we use the window for creating the small window
-            // of size s1 and we use idx to iterate over the small window.
-            int winIdx = 0;
+        
+
+        int i = 0;
+
+        while(i < n2){
             int idx = i;
-            int winFreq[26] = {0};
-            while(winIdx < winSz && idx < n2){
-                winFreq[s2[idx]-'a']++;
-                winIdx++;
+            int j = 0;
+            vector<int>freq2(26, 0);
+
+            while(idx < n2 && j < n1){
+                freq2[s2[idx] - 'a']++;
                 idx++;
+                j++;
             }
 
-            if(compare(freq, winFreq)) return true;
+            if(isMatch(freq1, freq2)) return true;
+
+            i++;
         }
 
         return false;
-        
+          
     }
 };
