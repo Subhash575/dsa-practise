@@ -2,28 +2,29 @@ class Solution {
 public:
     string reverseWords(string s) {
 
-        // It will give string in the reverse order. But we need to correct the
-        // format why iteration over the each string and again reverse it.
+        int n = s.size();
         reverse(s.begin(), s.end());
 
         string res = "";
-        int i = 0;
-        while (i < s.size()) {
-            string word = "";
 
-            while (i < s.size() && s[i] != ' ') {
-                word += s[i];
+        int i = 0;
+
+        while (i < n) {
+
+            if (s[i] != ' ') {
+                string temp = "";
+                while ( i < n  && s[i] != ' ') {
+                    temp.push_back(s[i]);
+                    i++;
+                }
+                reverse(temp.begin(), temp.end());
+                res = res + temp + ' ';
+            }else{
                 i++;
             }
-            if (!word.empty()) {
-                reverse(word.begin(), word.end());
-                res = res + word + " ";
-            }
-            i++;
         }
 
-        res.pop_back();
-
+        res.erase(res.size()-1, 1);
         return res;
     }
 };
