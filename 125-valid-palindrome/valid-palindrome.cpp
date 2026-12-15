@@ -1,34 +1,40 @@
 class Solution {
-public:
 
-    bool alphaNum(char s){
-        if(s >= 'A' && s <= 'Z')return true; 
-        else if(s >= 'a' && s <= 'z') return true;
-        else if(s >= '0' && s <= '9')return true;
-        return false;
+    bool nonAlphaNum(char ch) {
+
+        if ((ch >= 'a' && ch <= 'z') || (ch >= '0' && ch <= '9') ||
+            (ch >= 'A' && ch <= 'Z')) {
+            return false;
+        }
+
+        return true;
     }
 
+public:
     bool isPalindrome(string s) {
-        int st = 0;
-        int end = s.size() -1;
-
-        while(st < end){
-            if(!alphaNum(s[st])){
-                st++;
+        int n = s.size();
+        int start = 0;
+        int end = n - 1;
+        while (start < end) {
+            if (s[start] == ' ' || nonAlphaNum(s[start])) {
+                start++;
                 continue;
             }
-            if(!alphaNum(s[end])){
+
+            if (s[end] == ' ' || nonAlphaNum(s[end])) {
                 end--;
                 continue;
             }
 
-            if(tolower(s[st]) != tolower(s[end])) return false;
-            st++;
+          
+            if (tolower(s[start]) != tolower(s[end])) {
+                return false;
+            }
+            
+            start++;
             end--;
         }
 
         return true;
-
-        
     }
 };
