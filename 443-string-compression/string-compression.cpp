@@ -1,47 +1,49 @@
 class Solution {
 public:
     int compress(vector<char>& chars) {
+
         int n = chars.size();
 
-        string s = "";
-        for(int i = 0; i < n; i++){
-           char ch = chars[i];
-           int count = 0;
-           while(i < n && ch == chars[i] ){
-                count++;
-                i++;
-           }
-           if(count == 1) s = s + ch;
-           else if(count > 1 && count < 10) s = s + ch + to_string(count);
-           else if(count >= 10) s = s + ch + to_string(count);
-            i-=1;
-        }
-       
+        string res = "";
+        // map<char, int>mpp;
+        // for(int i = 0; i < chars.size(); i++){
+        //     mpp[chars[i]]++;
+        // }
 
-        // string s = "";
-        // for(auto & it: mpp){
+        // for(pair<const char, int>&it : mpp){
         //     if(it.second == 1){
-        //         s = s + it.first;
-        //     }else if(it.second > 1 && it.second < 10){
-        //         s = s + it.first + to_string(it.second);
-        //     }else if(it.second >= 10){
-        //         s = s + it.first + to_string(it.second);
+        //         res = res+ it.first;
+        //     }else{
+        //         res = res + it.first + to_string(it.second);
         //     }
 
         // }
-        
-        int sz = chars.size();
-        for(int i = 0; i < sz; i++){
-            if(i < s.size()){
-                chars[i] = s[i];
-            }else{
-                chars.pop_back();
+
+        int i = 0;
+        int j = 0;
+        int cnt = 0;
+        while (i < n && j < n) {
+            if (chars[i] == chars[j]) {
+                cnt++;
+            } else {
+                if(cnt == 1) res = res + chars[i];
+                else res = res + chars[i] + to_string(cnt);
+                i = j;
+                cnt = 1;
             }
-            
+            j++;
         }
-       
+
+        if(cnt == 1) res = res + chars[i];
+        else res = res + chars[i] + to_string(cnt);
         
+
+        for (int i = 0; i < res.size(); i++) {
+            chars[i] = res[i];
+        }
+
+        chars.resize(res.size());
+
         return chars.size();
-        
     }
 };
